@@ -1,0 +1,143 @@
+{
+  "additionalProperties": false,
+  "description": "metadata/<id>.json — pipeline'ın okuduğu tek metadata dosyası. Hesaplanan alan içermez.",
+  "properties": {
+    "basvuru_no": {
+      "pattern": "^\\d{4}/\\d{6}$",
+      "title": "Basvuru No",
+      "type": "string"
+    },
+    "alan": {
+      "pattern": "^[A-H]\\d{2}$",
+      "title": "Alan",
+      "type": "string"
+    },
+    "basvuru_tarihi": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Basvuru Tarihi"
+    },
+    "ruchan_tarihleri": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ruchan Tarihleri",
+      "type": "array"
+    },
+    "ruchan_ulke": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ruchan Ulke"
+    },
+    "ipc": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ipc",
+      "type": "array"
+    },
+    "basvuru_dili": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Basvuru Dili"
+    },
+    "pct_basvuru_no": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pct Basvuru No"
+    },
+    "epc_basvuru_no": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Epc Basvuru No"
+    },
+    "tescil_tarihi": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tescil Tarihi"
+    },
+    "tescil_yayin_no": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tescil Yayin No"
+    },
+    "arastirma_raporu_yayin_no": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Arastirma Raporu Yayin No"
+    },
+    "kaynak": {
+      "enum": [
+        "detay_json",
+        "biblio.csv"
+      ],
+      "title": "Kaynak",
+      "type": "string"
+    }
+  },
+  "required": [
+    "basvuru_no",
+    "alan",
+    "kaynak"
+  ],
+  "title": "Metadata",
+  "type": "object"
+}

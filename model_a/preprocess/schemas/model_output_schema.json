@@ -1,0 +1,359 @@
+{
+  "$defs": {
+    "Istem": {
+      "additionalProperties": false,
+      "properties": {
+        "no": {
+          "title": "No",
+          "type": "integer"
+        },
+        "metin": {
+          "title": "Metin",
+          "type": "string"
+        },
+        "bagimsiz": {
+          "title": "Bagimsiz",
+          "type": "boolean"
+        },
+        "bagli_oldugu": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bagli Oldugu"
+        },
+        "bagimlilik_turu": {
+          "anyOf": [
+            {
+              "enum": [
+                "sayili",
+                "onceki_tum"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bagimlilik Turu"
+        },
+        "sayfalar": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Sayfalar",
+          "type": "array"
+        }
+      },
+      "required": [
+        "no",
+        "metin",
+        "bagimsiz"
+      ],
+      "title": "Istem",
+      "type": "object"
+    },
+    "Ozet": {
+      "additionalProperties": false,
+      "properties": {
+        "metin": {
+          "title": "Metin",
+          "type": "string"
+        },
+        "sayfalar": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Sayfalar",
+          "type": "array"
+        }
+      },
+      "required": [
+        "metin"
+      ],
+      "title": "Ozet",
+      "type": "object"
+    },
+    "ReferansMaddesi": {
+      "additionalProperties": false,
+      "properties": {
+        "no": {
+          "title": "No",
+          "type": "string"
+        },
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        }
+      },
+      "required": [
+        "no",
+        "ad"
+      ],
+      "title": "ReferansMaddesi",
+      "type": "object"
+    },
+    "Sekil": {
+      "additionalProperties": false,
+      "properties": {
+        "no": {
+          "title": "No",
+          "type": "string"
+        },
+        "aciklama": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aciklama"
+        },
+        "sayfa": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sayfa"
+        },
+        "dosya": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dosya"
+        }
+      },
+      "required": [
+        "no"
+      ],
+      "title": "Sekil",
+      "type": "object"
+    },
+    "Surum": {
+      "additionalProperties": false,
+      "properties": {
+        "model_surumu": {
+          "title": "Model Surumu",
+          "type": "string"
+        },
+        "prompt_surumu": {
+          "title": "Prompt Surumu",
+          "type": "string"
+        },
+        "sema_surumu": {
+          "default": "0.3",
+          "title": "Sema Surumu",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_surumu",
+        "prompt_surumu"
+      ],
+      "title": "Surum",
+      "type": "object"
+    },
+    "TarifnameBlogu": {
+      "additionalProperties": false,
+      "properties": {
+        "bolum": {
+          "enum": [
+            "teknik_alan",
+            "onceki_teknik",
+            "amac",
+            "sekil_aciklamalari",
+            "referans_listesi",
+            "detayli_aciklama",
+            "govde",
+            "diger"
+          ],
+          "title": "Bolum",
+          "type": "string"
+        },
+        "baslik": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baslik"
+        },
+        "metin": {
+          "title": "Metin",
+          "type": "string"
+        },
+        "sayfalar": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Sayfalar",
+          "type": "array"
+        }
+      },
+      "required": [
+        "bolum",
+        "metin"
+      ],
+      "title": "TarifnameBlogu",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "surum": {
+      "$ref": "#/$defs/Surum"
+    },
+    "sayfa_turleri": {
+      "items": {
+        "enum": [
+          "ozet",
+          "istemler",
+          "tarifname",
+          "sekil",
+          "bos",
+          "taranmis"
+        ],
+        "type": "string"
+      },
+      "title": "Sayfa Turleri",
+      "type": "array"
+    },
+    "baslik": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Baslik"
+    },
+    "ozet_ham": {
+      "$ref": "#/$defs/Ozet"
+    },
+    "istemler": {
+      "items": {
+        "$ref": "#/$defs/Istem"
+      },
+      "title": "Istemler",
+      "type": "array"
+    },
+    "tarifname": {
+      "items": {
+        "$ref": "#/$defs/TarifnameBlogu"
+      },
+      "title": "Tarifname",
+      "type": "array"
+    },
+    "referans_listesi": {
+      "items": {
+        "$ref": "#/$defs/ReferansMaddesi"
+      },
+      "title": "Referans Listesi",
+      "type": "array"
+    },
+    "sekiller": {
+      "items": {
+        "$ref": "#/$defs/Sekil"
+      },
+      "title": "Sekiller",
+      "type": "array"
+    },
+    "atif_listesi": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Atif Listesi",
+      "type": "array"
+    },
+    "kaynakca": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Kaynakca"
+    },
+    "bulus_turu": {
+      "anyOf": [
+        {
+          "items": {
+            "enum": [
+              "cihaz",
+              "yontem",
+              "bilesim",
+              "kullanim"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bulus Turu"
+    },
+    "metin_ici_akademik_atif": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Metin Ici Akademik Atif"
+    }
+  },
+  "required": [
+    "surum",
+    "sayfa_turleri",
+    "baslik",
+    "ozet_ham",
+    "istemler",
+    "tarifname"
+  ],
+  "title": "ModelCikti",
+  "type": "object"
+}

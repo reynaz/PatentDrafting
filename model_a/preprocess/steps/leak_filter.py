@@ -331,6 +331,11 @@ def filtrele(p: dict, surum: str) -> tuple[str, list[dict], dict]:
     kapsama = kaldi / vardi if vardi else 1.0
     kalan_once = oran(ngramlar(once_kel), istem_ng_tum)
     kalan_sonra = oran(ngramlar(sonra_kel), istem_ng_tum)
+    # İstem tarafından bakış (12.12.2026): bağımsız istemin 8-gram'larının yüzde kaçı Model A metninde aynen duruyor.
+    # kalan_istem_ifadesi md'nin ne kadarının istem olduğunu ölçer; md uzunsa istemin tamamı içinde olsa bile düşük çıkar.
+    sonra_ng = ngramlar(sonra_kel)
+    bagimsiz_kalan = max((oran(ngramlar(kelimeler(i["metin"])), sonra_ng) for i in p["istemler"] if i["bagimsiz"]),
+                         default=0.0)
     silinen_kel = sum(g["kelime"] for bl in bloklar for g in bl["gruplar"] if g["sil"])
     toplam_kel = sum(g["kelime"] for bl in bloklar for g in bl["gruplar"]) or 1
     silinen_bagimli = sum(g["kelime"] for bl in bloklar for g in bl["gruplar"] if g["sil"] and g["kaynak"] == "bagimli")
@@ -344,6 +349,7 @@ def filtrele(p: dict, surum: str) -> tuple[str, list[dict], dict]:
         "terim_sonra": kaldi,
         "kalan_istem_ifadesi_once": round(kalan_once, 4),
         "kalan_istem_ifadesi": round(kalan_sonra, 4),
+        "bagimsiz_istemin_mdde_kalan_orani": round(bagimsiz_kalan, 4),
         "cikarilan_metin_orani": round(silinen_kel / toplam_kel, 4),
         "silinen_kelime": silinen_kel,
         "silinen_kelime_bagimli_kaynakli": silinen_bagimli,
@@ -389,6 +395,9 @@ def ozet_yaz(raporlar: list[dict]) -> None:
     satir("Kalan istem ifadesi medyanı (sınır ≤ %8)", f"%{100 * statistics.median(kalan):.1f}",
           statistics.median(kalan) <= K3_KALAN_MEDYAN)
     print(f"  [bilgi] Kalan istem ifadesi > %30 olan (bayrak): {sum(r['bayrak_kalan_istem'] for r in raporlar)}")
+    bk = [r["bagimsiz_istemin_mdde_kalan_orani"] for r in raporlar]
+    print(f"  [bilgi] Bağımsız istemin md'de aynen kalan oranı: medyan %{100 * statistics.median(bk):.1f}, "
+          f"yarısından fazlası md'de kalan patent: {sum(1 for x in bk if x >= 0.5)}/{n}")
     print(f"  [bilgi] Kalan istem ifadesi filtreden ÖNCE medyan: "
           f"%{100 * statistics.median(r['kalan_istem_ifadesi_once'] for r in raporlar):.1f}")
     print(f"  [bilgi] Çıkarılan metin medyan: %{100 * statistics.median(r['cikarilan_metin_orani'] for r in raporlar):.1f}")

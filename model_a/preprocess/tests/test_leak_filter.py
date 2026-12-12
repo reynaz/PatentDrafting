@@ -125,6 +125,9 @@ kontrol("v1: kayıtta terim_korumasi", any(k["karar"] == "terim_korumasi" for k 
 kontrol("v1: terim kapsaması 1", r1["terim_kapsamasi"] == 1.0)
 kontrol("v1: sürüm raporda", r1["filter_version"] == "filter_v1" and r0["filter_version"] == "filter_v0")
 kontrol("v0 terim koruması yapmaz", r0["terim_korumasi"] == 0)
+kontrol("istem tarafı ölçüsü raporda ve 0-1 arasında", 0 <= r1["bagimsiz_istemin_mdde_kalan_orani"] <= 1)
+kontrol("v1'de geri gelen istem cümlesi istem tarafı ölçüsünü artırır",
+        r1["bagimsiz_istemin_mdde_kalan_orani"] > r0["bagimsiz_istemin_mdde_kalan_orani"])
 try:
     calistir(TEMEL, "v9")
     kontrol("bilinmeyen sürüm reddedildi", False)
